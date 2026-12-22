@@ -628,3 +628,1151 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) {
   html { scroll-padding-top: 78px; }
 }
+
+
+/* --------------------------------------------------------------------------
+   MORROW MARKET — mobile quality pass
+   Purpose-built small-screen layout; desktop rules above remain unchanged.
+   -------------------------------------------------------------------------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #78964c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 82px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    font-size: 15px;
+  }
+
+  /* Compact, stable header with a deliberately small mobile action set. */
+  .site-header {
+    top: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .header-inner {
+    min-height: 66px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    gap: 7px;
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-symbol {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+
+  .brand-word {
+    font-size: 21px;
+    white-space: nowrap;
+  }
+
+  .brand-word span {
+    margin-top: 4px;
+    font-size: 7px;
+  }
+
+  .header-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .delivery-button {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+  }
+
+  .delivery-button span,
+  .delivery-button > svg:last-child {
+    display: none;
+  }
+
+  .delivery-button > svg:first-child {
+    width: 19px;
+    height: 19px;
+  }
+
+  .bag-button {
+    min-width: 54px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 9px;
+    gap: 7px;
+    border-radius: 999px;
+  }
+
+  .bag-button > svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .bag-count {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 50%;
+  }
+
+  .main-nav {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 12px;
+    padding: 8px 16px;
+    gap: 0;
+    border: 1px solid rgba(29, 41, 35, .08);
+    border-radius: 10px;
+    background: rgba(255, 254, 250, .98);
+    box-shadow: 0 18px 42px rgba(20, 40, 30, .14);
+  }
+
+  .main-nav a {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .main-nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .search-panel-inner {
+    padding: 10px 18px;
+  }
+
+  .search-panel input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  /* Hero: keep the editorial feeling, but use controlled mobile proportions. */
+  .morrow-hero {
+    padding: 42px 20px 48px;
+    gap: 27px;
+  }
+
+  .morrow-hero .hero-copy h1 {
+    margin: 16px 0 17px;
+    font-size: clamp(56px, 15vw, 78px);
+    line-height: .94;
+    letter-spacing: -.07em;
+  }
+
+  .hero-description {
+    max-width: 36rem;
+    font-size: 14px;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 23px;
+  }
+
+  .hero-actions .button {
+    min-height: 54px;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 17px;
+    font-size: 12px;
+  }
+
+  .hero-proof {
+    display: flex;
+    gap: 12px 18px;
+    margin-top: 25px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 0;
+    height: clamp(270px, 78vw, 365px);
+  }
+
+  .hero-photo-main {
+    inset: 0 27px 12px 18px;
+    border-radius: 46% 46% 5px 5px;
+  }
+
+  .hero-photo-small {
+    right: 0;
+    bottom: 0;
+    width: 33%;
+    height: 40%;
+    border-width: 5px;
+  }
+
+  .hero-note {
+    left: 0;
+    bottom: 32px;
+    max-width: 150px;
+    padding: 10px 12px;
+  }
+
+  .hero-note strong {
+    font-size: 17px;
+  }
+
+  .hero-stamp {
+    top: 2px;
+    right: 0;
+    width: 59px;
+    height: 59px;
+    font-size: 6px;
+  }
+
+  .ticker-track {
+    min-height: 39px;
+    gap: 20px;
+    font-size: 8px;
+    animation-duration: 54s;
+  }
+
+  .section-shell {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .section-heading {
+    gap: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(42px, 11.5vw, 56px);
+    line-height: 1;
+  }
+
+  .section-heading > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Three category cards remain prominent and easy to tap. */
+  .category-section {
+    padding-top: 65px;
+    padding-bottom: 68px;
+  }
+
+  .category-grid-three {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .category-grid-three .category-card {
+    min-height: 0;
+    aspect-ratio: 1.32 / 1;
+    border-radius: 3px;
+  }
+
+  .category-grid-three .category-card-copy {
+    left: 19px;
+    right: 19px;
+    bottom: 18px;
+    gap: 7px;
+  }
+
+  .category-grid-three .category-card-copy small {
+    font-size: 8px;
+  }
+
+  .category-grid-three .category-card-copy strong {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .category-card-cta {
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  .category-note {
+    justify-content: flex-start;
+    margin-top: 17px;
+    font-size: 10px;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  /* The three principles become compact, readable editorial rows. */
+  .standards-intro {
+    padding-top: 66px;
+    padding-bottom: 68px;
+    scroll-margin-top: 82px;
+  }
+
+  .standards-heading {
+    margin-bottom: 27px;
+  }
+
+  .standards-heading h2 {
+    margin: 15px 0 14px;
+    font-size: clamp(43px, 11.8vw, 58px);
+    line-height: .98;
+  }
+
+  .standards-heading > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .standards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .standard-card,
+  .standard-card + .standard-card {
+    min-height: 0;
+    padding: 20px 0 23px;
+    border-left: 0;
+    border-bottom: 1px solid #dfe3d8;
+  }
+
+  .standard-card:last-child {
+    border-bottom: 0;
+  }
+
+  .standard-card + .standard-card .standard-rule {
+    left: 0;
+  }
+
+  .standard-icon {
+    width: 42px;
+    height: 42px;
+    margin: 14px 0 12px;
+  }
+
+  .standard-card h3 {
+    margin-bottom: 7px;
+    font-size: 23px;
+  }
+
+  .standard-card p {
+    max-width: 34rem;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* Market footage and journal are stacked with intentional image ratios. */
+  .market-film-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 48px 20px 52px;
+  }
+
+  .market-film-copy {
+    max-width: none;
+    padding: 0;
+  }
+
+  .market-film-copy h2 {
+    margin: 17px 0 13px;
+    font-size: clamp(43px, 11.5vw, 56px);
+    line-height: .98;
+  }
+
+  .market-film-copy > p {
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  .market-film-copy .button {
+    width: 100%;
+    min-height: 54px;
+    justify-content: space-between;
+    padding: 0 17px;
+    font-size: 12px;
+  }
+
+  .film-credit {
+    max-width: none;
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .market-film-poster {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .film-play {
+    width: 58px;
+    height: 58px;
+  }
+
+  .film-poster-caption {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .film-poster-caption strong {
+    font-size: clamp(19px, 5.5vw, 24px);
+    line-height: 1.15;
+  }
+
+  .journal-section {
+    padding-top: 65px;
+    padding-bottom: 67px;
+    scroll-margin-top: 82px;
+  }
+
+  .journal-heading {
+    margin-bottom: 24px;
+  }
+
+  .journal-grid {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .journal-image,
+  .journal-large .journal-image {
+    height: auto;
+    aspect-ratio: 1.42 / 1;
+  }
+
+  .journal-card h3 {
+    font-size: 23px;
+    line-height: 1.18;
+  }
+
+  .journal-card p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .journal-read-link {
+    min-height: 36px;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  .morrow-closing {
+    display: block;
+    padding-top: 0;
+    padding-bottom: 66px;
+  }
+
+  .morrow-closing h2 {
+    font-size: clamp(43px, 11.5vw, 57px);
+  }
+
+  .morrow-closing p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .morrow-closing > .button {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 21px;
+    justify-content: space-between;
+  }
+
+  .newsletter-section {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-content {
+    padding: 49px 20px 43px;
+  }
+
+  .newsletter-content h2 {
+    font-size: clamp(44px, 12vw, 60px);
+  }
+
+  .newsletter-content > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .newsletter-form {
+    height: 56px;
+  }
+
+  .newsletter-form input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .newsletter-form button {
+    width: 54px;
+    min-width: 54px;
+  }
+
+  .newsletter-art {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .footer-main {
+    padding: 43px 20px 38px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 29px 18px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-block p {
+    font-size: 12px;
+  }
+
+  .footer-column {
+    gap: 13px;
+  }
+
+  .footer-column a,
+  .footer-column button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .footer-note {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .footer-bottom {
+    min-height: 0;
+    padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 8px;
+    line-height: 1.55;
+  }
+
+  /* Category pages: readable search controls and product-first cards. */
+  .category-page-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 29px 20px 35px;
+    gap: 22px;
+  }
+
+  .back-to-categories {
+    min-height: 42px;
+    align-items: center;
+    margin-bottom: 22px;
+    font-size: 11px;
+  }
+
+  .category-page-copy h1 {
+    margin: 15px 0 13px;
+    font-size: clamp(49px, 13vw, 67px);
+    line-height: .96;
+  }
+
+  .category-page-copy > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .category-page-meta {
+    flex-wrap: wrap;
+    row-gap: 7px;
+    margin-top: 19px;
+    font-size: 10px;
+  }
+
+  .category-page-image {
+    width: 100%;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .category-page-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .category-listing {
+    padding-top: 43px;
+    padding-bottom: 61px;
+  }
+
+  .category-listing-top {
+    display: block;
+  }
+
+  .category-listing-top h2 {
+    margin: 13px 0 7px;
+    font-size: clamp(39px, 10vw, 52px);
+  }
+
+  .category-listing-description {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .category-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .category-shortcuts a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .category-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin: 23px 0 20px;
+    padding-bottom: 13px;
+  }
+
+  .category-search {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    gap: 9px;
+    padding: 0 12px;
+  }
+
+  .category-search > svg {
+    width: 18px;
+    min-width: 18px;
+  }
+
+  .category-search input {
+    min-width: 0;
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .category-search button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .category-result-count {
+    font-size: 10px;
+  }
+
+  .category-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+  }
+
+  .category-product-card {
+    min-width: 0;
+  }
+
+  .category-product-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.04;
+  }
+
+  .category-product-photo > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .category-product-tag {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 60px);
+    padding: 6px 7px;
+    font-size: 7px;
+    line-height: 1.2;
+  }
+
+  /* A small round add control keeps the product photography visible. */
+  .category-add-button {
+    right: 8px;
+    bottom: 8px;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 254, 250, .97);
+    color: var(--forest);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+    font-size: 0;
+  }
+
+  .category-add-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .product-quantity-control {
+    right: 7px;
+    bottom: 7px;
+    min-height: 46px;
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  .product-quantity-control button {
+    width: 36px;
+    height: 38px;
+    min-width: 36px;
+  }
+
+  .category-product-info {
+    display: block;
+    gap: 0;
+    padding-top: 11px;
+  }
+
+  .category-product-info h2 {
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .category-product-info p {
+    max-width: none;
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .category-product-price {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 7px;
+    margin-top: 7px;
+  }
+
+  .category-product-price strong {
+    font-size: 13px;
+  }
+
+  .category-product-price span {
+    font-size: 9px;
+  }
+
+  .category-page-bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 34px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .category-page-bottom a {
+    min-height: 40px;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  /* Drawers, dialogs and forms respect mobile viewport + safe area. */
+  .overlay,
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    min-height: 100%;
+    min-height: 100dvh;
+    padding: 10px;
+    overscroll-behavior: contain;
+  }
+
+  .overlay {
+    padding: 0;
+  }
+
+  .cart-drawer {
+    width: min(100%, 480px);
+    height: 100%;
+    height: 100dvh;
+    padding: max(18px, env(safe-area-inset-top, 0px)) 17px calc(16px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+  }
+
+  .drawer-header {
+    padding-bottom: 17px;
+  }
+
+  .drawer-header h2 {
+    font-size: 32px;
+  }
+
+  .close-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .cart-line {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .cart-line > img {
+    width: 62px;
+    height: 66px;
+  }
+
+  .cart-line-info strong {
+    font-size: 15px;
+  }
+
+  .quantity-control {
+    gap: 5px;
+    padding: 3px;
+  }
+
+  .quantity-control button {
+    width: 34px;
+    height: 36px;
+    min-width: 34px;
+  }
+
+  .cart-summary {
+    padding-bottom: 2px;
+  }
+
+  .checkout-button {
+    min-height: 54px;
+  }
+
+  .standard-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 20px);
+    padding: 30px 21px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .standard-modal h2 {
+    font-size: clamp(32px, 9vw, 39px);
+  }
+
+  .standard-modal > p,
+  .checkout-success > p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .modal-form {
+    gap: 8px;
+  }
+
+  .modal-form label {
+    margin-top: 10px;
+    font-size: 10px;
+  }
+
+  .modal-form input,
+  .modal-form textarea {
+    min-height: 52px;
+    padding: 13px 14px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .modal-form textarea {
+    min-height: 112px;
+  }
+
+  .modal-form .button,
+  .checkout-success .button {
+    min-height: 54px;
+  }
+
+  .toast {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 13px 15px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Long-form journal pages remain comfortable on a narrow screen. */
+  .journal-page-hero {
+    padding-top: 27px;
+    padding-bottom: 23px;
+  }
+
+  .journal-page-title-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .journal-page-title-row h1 {
+    font-size: clamp(48px, 12.5vw, 70px);
+  }
+
+  .journal-page-title-row > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .journal-stories {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .journal-story {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 38px 0 44px;
+  }
+
+  .journal-story-image {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.2 / 1;
+  }
+
+  .journal-story-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .journal-story-copy h2 {
+    font-size: clamp(34px, 9.5vw, 42px);
+    line-height: 1.04;
+  }
+
+  .journal-story-intro {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .journal-story-body {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .journal-takeaway {
+    margin-top: 23px;
+    padding: 19px 17px;
+  }
+
+  .journal-takeaway ul {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .journal-next-link {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-inner {
+    padding-left: 13px;
+    padding-right: 13px;
+    gap: 5px;
+  }
+
+  .brand-word {
+    font-size: 19px;
+  }
+
+  .brand-symbol {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .delivery-button,
+  .mobile-menu-button {
+    width: 39px;
+    min-width: 39px;
+    height: 40px;
+  }
+
+  .bag-button {
+    min-width: 50px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 7px;
+    gap: 5px;
+  }
+
+  .morrow-hero {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .morrow-hero .hero-copy h1 {
+    font-size: clamp(53px, 14.8vw, 62px);
+  }
+
+  .hero-proof {
+    gap: 9px 13px;
+    font-size: 9px;
+  }
+
+  .section-shell {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .market-film-section {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .category-page-hero {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .category-listing {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .category-product-grid {
+    gap: 23px 10px;
+  }
+
+  .category-product-info h2 {
+    font-size: 15px;
+  }
+
+  .category-product-info p {
+    font-size: 9px;
+  }
+
+  .category-product-photo {
+    aspect-ratio: 1 / 1.08;
+  }
+}
+
+@media (max-width: 340px) {
+  .category-product-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .category-product-photo {
+    aspect-ratio: 1.25 / 1;
+  }
+
+  .category-product-info h2 {
+    font-size: 18px;
+  }
+
+  .category-product-info p {
+    font-size: 11px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .category-grid-three .category-card:hover img,
+  .category-card:hover img,
+  .category-product-card:hover .category-product-photo > img,
+  .journal-card:hover .journal-image img,
+  .market-film-poster:hover > img {
+    transform: none;
+    filter: none;
+  }
+
+  .button:hover,
+  .text-link:hover {
+    transform: none;
+    gap: inherit;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+  .main-nav.nav-open {
+    max-height: calc(100dvh - 86px);
+    overflow-y: auto;
+  }
+
+  .standard-modal {
+    max-height: calc(100dvh - 16px);
+  }
+}

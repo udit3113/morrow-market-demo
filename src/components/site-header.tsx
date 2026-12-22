@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ChevronDown, MapPin, Menu, ShoppingBag, X } from "lucide-react";
 import { useMarket } from "@/components/market-provider";
@@ -33,6 +33,33 @@ export function SiteHeader() {
   };
 
   const closeMenu = () => setMobileMenuOpen(false);
+
+  useEffect(() => {
+    if (!locationOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [locationOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        setLocationOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 760) setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <>

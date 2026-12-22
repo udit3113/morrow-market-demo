@@ -16,13 +16,13 @@ function CategoryProductCard({ product }: { product: (typeof products)[number] }
         <img src={product.image} alt={product.name} loading="lazy" />
         {product.tag && <span className="category-product-tag">{product.tag}</span>}
         {quantity > 0 ? (
-          <div className="product-quantity-control" aria-label={`${quantity} ${product.name} in bag`}>
-            <button onClick={() => changeQuantity(product.id, -1)} aria-label={`Remove one ${product.name}`}><Minus size={14} /></button>
+          <div className="product-quantity-control" role="group" aria-label={`${quantity} ${product.name} in bag`}>
+            <button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label={`Remove one ${product.name}`}><Minus size={14} /></button>
             <span>{quantity}</span>
-            <button onClick={() => changeQuantity(product.id, 1)} aria-label={`Add one ${product.name}`}><Plus size={14} /></button>
+            <button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label={`Add one ${product.name}`}><Plus size={14} /></button>
           </div>
         ) : (
-          <button className="category-add-button" onClick={() => addToCart(product)}><Plus size={15} /> Add to bag</button>
+          <button type="button" className="category-add-button" onClick={() => addToCart(product)} aria-label={`Add ${product.name} to your bag`} title={`Add ${product.name} to your bag`}><Plus size={15} /><span className="sr-only">Add to bag</span></button>
         )}
       </div>
       <div className="category-product-info">

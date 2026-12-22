@@ -140,6 +140,15 @@ function CartDrawer() {
   const deliveryFee = subtotal === 0 || subtotal >= 799 ? 0 : 39;
 
   useEffect(() => {
+    if (!cartOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [cartOpen]);
+
+  useEffect(() => {
     if (!cartOpen && !checkoutOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
